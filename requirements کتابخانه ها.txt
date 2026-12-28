@@ -1,0 +1,8 @@
+numpy
+scipy
+scikit-image
+pandas
+matplotlib
+reportlab
+streamlit
+pytest
