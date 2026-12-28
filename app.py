@@ -1,5 +1,5 @@
 # Behrad project
-"""Streamlit UI:  streamlit run app.py"""
+"""Streamlit UI. Run with: streamlit run app.py"""
 
 import io, warnings
 import numpy as np, pandas as pd, streamlit as st
