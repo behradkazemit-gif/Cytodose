@@ -22,7 +22,7 @@ def segment_nuclei(img, min_area=25, sigma=1.0, bg_sigma=25, min_distance=6):
     # 2. threshold
     thr = filters.threshold_otsu(flat)
     mask = flat > thr
-    mask = morphology.remove_small_objects(mask, max_size=min_area - 1)
+    mask = morphology.remove_small_objects(mask, min_size=min_area)
     mask = ndi.binary_fill_holes(mask)
     mask = morphology.opening(mask, morphology.disk(1))
     # 3. split touching nuclei
@@ -33,7 +33,7 @@ def segment_nuclei(img, min_area=25, sigma=1.0, bg_sigma=25, min_distance=6):
     markers = np.zeros_like(mask, dtype=int)
     markers[tuple(peaks.T)] = np.arange(1, len(peaks) + 1)
     labels = segmentation.watershed(-dist_s, markers, mask=mask)
-    labels = morphology.remove_small_objects(labels, max_size=min_area - 1)
+    labels = morphology.remove_small_objects(labels, min_size=min_area)
     labels, _, _ = segmentation.relabel_sequential(labels)
     props = measure.regionprops(labels, intensity_image=img)
     return SegResult(labels, len(props), props, morphology_features(props))
